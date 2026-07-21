@@ -27,10 +27,15 @@ async function login(req, res) {
   }
 }
 
-function getCurrentUser(req, res) {
+async function getCurrentUser(req, res) {
 
-    res.json({
-        user: req.user,
+    const user = await authService.getCurrentUser(
+        req.user.id
+    );
+
+    return res.json({
+        success: true,
+        data: user,
     });
 
 }

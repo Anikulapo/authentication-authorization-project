@@ -1,6 +1,7 @@
 const bcrypt = require("bcrypt");
 const userRepository = require("../repositories/user.repository");
 const jwt = require("jsonwebtoken");
+const userRepository = require("../repositories/user.repository");
 
 
 async function register(userData) {
@@ -71,6 +72,26 @@ async function login(userData) {
         email: user.email,
     },
 };
+
+
+
+
+async function getCurrentUser(id) {
+    const user = await userRepository.findById(id);
+
+    if (!user) {
+        throw new Error("User not found");
+    }
+
+    return user;
+}
+
+module.exports = {
+    register,
+    login,
+    getCurrentUser,
+};
+
 }
 
 module.exports = {
