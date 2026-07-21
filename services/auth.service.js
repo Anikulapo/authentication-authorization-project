@@ -1,5 +1,7 @@
 const bcrypt = require("bcrypt");
 const userRepository = require("../repositories/user.repository");
+const jwt = require("jsonwebtoken");
+
 
 async function register(userData) {
   const existingUser = userRepository.findByEmail(
@@ -49,14 +51,26 @@ async function login(userData) {
     throw new Error("Invalid email or password");
   }
 
-  return {
-    message: "Login successful",
-    user: {
-      id: user.id,
-      name: user.name,
-      email: user.email,
+  const token = jwt.sign(
+    {
+        id: user.id,
+        email: user.email,
     },
-  };
+    process.env.JWT_SECRET,
+    {
+        expiresIn: process.env.JWT_EXPIRES_IN,
+    }
+);
+
+  return {
+    message: `User ${user.name} Login successful`,
+    token,
+    user: {
+        id: user.id,
+        name: user.name,
+        email: user.email,
+    },
+};
 }
 
 module.exports = {

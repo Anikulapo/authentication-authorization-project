@@ -1,16 +1,20 @@
-const users = [];
+const prisma = require("../config/prisma");
 
-function findByEmail(email) {
-  return users.find((user) => user.email === email);
+async function findByEmail(email) {
+    return await prisma.user.findUnique({
+        where: {
+            email,
+        },
+    });
 }
 
-function create(user) {
-  users.push(user);
-
-  return user;
+async function create(userData) {
+    return await prisma.user.create({
+        data: userData,
+    });
 }
 
 module.exports = {
-  findByEmail,
-  create,
+    findByEmail,
+    create,
 };

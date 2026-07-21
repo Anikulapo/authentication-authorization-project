@@ -27,7 +27,16 @@ async function login(req, res) {
   }
 }
 
+function getCurrentUser(req, res) {
+
+    res.json({
+        user: req.user,
+    });
+
+}
+
 module.exports = {
   register,
   login,
+  getCurrentUser
 };
