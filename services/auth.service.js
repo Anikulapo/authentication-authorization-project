@@ -1,11 +1,9 @@
 const bcrypt = require("bcrypt");
-const userRepository = require("../repositories/user.repository");
 const jwt = require("jsonwebtoken");
-const userRepository = require("../repositories/user.repository");
-
+const userRepository = require("../repository/user.repository");
 
 async function register(userData) {
-  const existingUser = userRepository.findByEmail(
+  const existingUser = await userRepository.findByEmail(
     userData.email
   );
 
@@ -19,23 +17,22 @@ async function register(userData) {
   );
 
   const user = {
-    id: Date.now(),
     name: userData.name,
     email: userData.email,
     password: hashedPassword,
   };
 
-  userRepository.create(user);
+  const createdUser = await userRepository.create(user);
 
   return {
-    id: user.id,
-    name: user.name,
-    email: user.email,
+    id: createdUser.id,
+    name: createdUser.name,
+    email: createdUser.email,
   };
 }
 
 async function login(userData) {
-  const user = userRepository.findByEmail(
+  const user = await userRepository.findByEmail(
     userData.email
   );
 
@@ -61,7 +58,7 @@ async function login(userData) {
     {
         expiresIn: process.env.JWT_EXPIRES_IN,
     }
-);
+  );
 
   return {
     message: `User ${user.name} Login successful`,
@@ -71,10 +68,8 @@ async function login(userData) {
         name: user.name,
         email: user.email,
     },
-};
-
-
-
+  };
+}
 
 async function getCurrentUser(id) {
     const user = await userRepository.findById(id);
@@ -90,11 +85,4 @@ module.exports = {
     register,
     login,
     getCurrentUser,
-};
-
-}
-
-module.exports = {
-  register,
-  login,
 };
